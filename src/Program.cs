@@ -10,23 +10,25 @@ class MainApp
 
         GrilleService grilleService = new(grille);
     
-        Point pointA = new(3,0,jt1);
-        Point pointB = new(3,1,jt1);
-        Point pointC = new(3,2,jt1);
-        Point pointE = new(2,1,jt1);
-        Point pointD = new(4,3,jt1);
-        Point pointF = new(2,3,jt1);
+        Point pointA = new(2,4,jt1);
+        Point pointB = new(3,3,jt1);
+        Point pointC = new(4,2,jt1);
+
+        Point pointE = new(2,3,jt2);
+        Point pointD = new(3,4,jt2);
+
         Point pointG = new(1,4,jt1);
+
+        Ligne ligneJ1 = new([pointA,pointB,pointC],jt1);
+        Ligne ligneJ2 = new([pointE,pointD],jt2);
 
         grilleService.PlacerPoint(pointA);
         grilleService.PlacerPoint(pointC);
         grilleService.PlacerPoint(pointB);
         grilleService.PlacerPoint(pointD);
         grilleService.PlacerPoint(pointE);
-        grilleService.PlacerPoint(pointF);
-        grilleService.PlacerPoint(pointG);
 
-        Console.WriteLine(grilleService.GetLignesPoint(pointC)[3]);
+        Console.WriteLine(ligneJ1.Intersect(ligneJ2));
 
         // Console.WriteLine(grilleService.Grille.Points[1].Y);
     }
