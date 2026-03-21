@@ -15,6 +15,61 @@ class GrilleService
         Grille = grille;
     }
 
+     public int PlacerPoint(Point point)
+    {
+        Console.Write("Placement du point " + point);
+        //verififer si le point existe deja dans la grille
+        Point? pointSurPosition = Grille.PointSurPossition(point);
+        bool positionLibre = pointSurPosition == null;
+
+        if (positionLibre)
+        {
+            Grille.PlacerPoint(point);
+            Console.WriteLine(" ok .");
+            return  TracerLignePoint(point);
+        }
+        else
+        {
+            throw new PositionOcupeExeption(point, pointSurPosition!);
+        }
+    }
+
+    private int TracerLignePoint(Point point)
+    {
+        Ligne[] lignes = GetLignesPoint(point);
+        lignes = FiltreIntersection(lignes);
+           
+        foreach(Ligne l in lignes)
+        {
+            Grille.Lignes.Add(l);
+            Console.WriteLine("Ligne cree : " + l + " du joueur : "  + l.Joueur.Name);
+        }
+        return lignes.Length;
+    }
+
+    // recuperer uniquement les lignes qui n ons pas d intercetion avec d autre ligne d autre joueur 
+    private Ligne[] FiltreIntersection(Ligne[] lignes)
+    {
+        //si il n y a pas de ligne , aucunne filtrage n est requise
+        if(Grille.Lignes.Count == 0)
+        {
+            return lignes;
+        }
+
+        List<Ligne> ligneFiltrer = [.. lignes];
+        foreach(Ligne l in lignes)
+        {
+            foreach(Ligne grilleLigne in Grille.Lignes)
+            {
+                if(l.Joueur != grilleLigne.Joueur && l.Intersect(grilleLigne))
+                {
+                    ligneFiltrer.Remove(l);
+                }
+            }
+        }
+        return [.. ligneFiltrer];
+    }
+
     public Ligne[] GetLignesPoint(Point point)
     {
         List<Ligne> lignes = [];
@@ -32,7 +87,7 @@ class GrilleService
         return [.. lignes];
     }
 
-    public Ligne GetDiagonalTransversal(Point point)
+    private Ligne GetDiagonalTransversal(Point point)
     {
         LinkedList<Point> line = [];
         line.AddFirst(point);
@@ -72,7 +127,7 @@ class GrilleService
         return new Ligne([.. line], point.Joueur);
     }
 
-    public Ligne GetDiagonalNaturel(Point point)
+    private Ligne GetDiagonalNaturel(Point point)
     {
         LinkedList<Point> line = [];
         line.AddFirst(point);
@@ -111,7 +166,7 @@ class GrilleService
 
         return new Ligne([.. line], point.Joueur);
     }
-    public Ligne GetLigneVeritcal(Point point)
+    private Ligne GetLigneVeritcal(Point point)
     {
         LinkedList<Point> line = [];
         int x = point.X;
@@ -146,7 +201,7 @@ class GrilleService
         }
         return new Ligne([.. line], point.Joueur);
     }
-    public Ligne GetLigneOrizontal(Point point)
+    private Ligne GetLigneOrizontal(Point point)
     {
         LinkedList<Point> line = [];
         int y = point.Y;
@@ -170,7 +225,6 @@ class GrilleService
         {
             //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
             Point? p = Grille.GetPoint(x, y);
-            Console.WriteLine("point : " + p);
             if (p == null || p?.Joueur != point.Joueur)
             {
                 break;
@@ -182,19 +236,5 @@ class GrilleService
         }
         return new Ligne([.. line], point.Joueur);
     }
-    public void PlacerPoint(Point point)
-    {
-        //verififer si le point existe deja dans la grille
-        Point? pointSurPosition = Grille.PointSurPossition(point);
-        bool positionLibre = pointSurPosition == null;
-
-        if (positionLibre)
-        {
-            Grille.PlacerPoint(point);
-        }
-        else
-        {
-            throw new PositionOcupeExeption(point, pointSurPosition!);
-        }
-    }
+   
 }
