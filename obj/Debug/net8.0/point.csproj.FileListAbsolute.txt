@@ -1,0 +1,14 @@
+/home/max/Fianarana/s4/tahina-projet/projet/point/bin/Debug/net8.0/point
+/home/max/Fianarana/s4/tahina-projet/projet/point/bin/Debug/net8.0/point.deps.json
+/home/max/Fianarana/s4/tahina-projet/projet/point/bin/Debug/net8.0/point.runtimeconfig.json
+/home/max/Fianarana/s4/tahina-projet/projet/point/bin/Debug/net8.0/point.dll
+/home/max/Fianarana/s4/tahina-projet/projet/point/bin/Debug/net8.0/point.pdb
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.GeneratedMSBuildEditorConfig.editorconfig
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.AssemblyInfoInputs.cache
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.AssemblyInfo.cs
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.csproj.CoreCompileInputs.cache
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.dll
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/refint/point.dll
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.pdb
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/point.genruntimeconfig.cache
+/home/max/Fianarana/s4/tahina-projet/projet/point/obj/Debug/net8.0/ref/point.dll

@@ -1,0 +1,200 @@
+using Model;
+using Exeption;
+using System.Globalization;
+using System.Diagnostics;
+
+namespace Service;
+
+class GrilleService
+{
+
+    public Grille Grille { get; }
+
+    public GrilleService(Grille grille)
+    {
+        Grille = grille;
+    }
+
+    public Ligne[] GetLignesPoint(Point point)
+    {
+        List<Ligne> lignes = [];
+
+        Ligne transversal = GetDiagonalTransversal(point);
+        Ligne natural = GetDiagonalNaturel(point);
+        Ligne vertical = GetLigneVeritcal(point);
+        Ligne horizontal = GetLigneOrizontal(point);
+
+        if (transversal.NbPoint() >= Grille.NbPointLigne) lignes.Add(transversal);
+        if (natural.NbPoint() >= Grille.NbPointLigne) lignes.Add(natural);
+        if (vertical.NbPoint() >= Grille.NbPointLigne) lignes.Add(vertical);
+        if (horizontal.NbPoint() >= Grille.NbPointLigne) lignes.Add(horizontal);
+
+        return [.. lignes];
+    }
+
+    public Ligne GetDiagonalTransversal(Point point)
+    {
+        LinkedList<Point> line = [];
+        line.AddFirst(point);
+
+        int x = point.X - 1;
+        int y = point.Y + 1;
+        for (; x >= 0 && y < Grille.Taille; x--, y++)
+        {
+            Point? p = Grille.GetPoint(x, y);
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddFirst(p);
+            }
+        }
+
+        x = point.X + 1;
+        y = point.Y - 1;
+        for (; x < Grille.Taille && y >= 0; x++, y--)
+        {
+            Point? p = Grille.GetPoint(x, y);
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddLast(p);
+            }
+        }
+
+        return new Ligne([.. line], point.Joueur);
+    }
+
+    public Ligne GetDiagonalNaturel(Point point)
+    {
+        LinkedList<Point> line = [];
+        line.AddFirst(point);
+
+        int x = point.X - 1;
+        int y = point.Y - 1;
+        for (; x >= 0 && y >= 0; x--, y--)
+        {
+            Point? p = Grille.GetPoint(x, y);
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddFirst(p);
+            }
+        }
+
+        x = point.X + 1;
+        y = point.Y + 1;
+        for (; x < Grille.Taille && y < Grille.Taille; x++, y++)
+        {
+            Point? p = Grille.GetPoint(x, y);
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddLast(p);
+            }
+        }
+
+        return new Ligne([.. line], point.Joueur);
+    }
+    public Ligne GetLigneVeritcal(Point point)
+    {
+        LinkedList<Point> line = [];
+        int x = point.X;
+        line.AddFirst(point);
+
+        for (int y = point.Y - 1; y >= 0; y--)
+        {
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            Point? p = Grille.GetPoint(x, y);
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddFirst(p);
+            }
+        }
+
+        for (int y = point.Y + 1; y < Grille.Taille; y++)
+        {
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            Point? p = Grille.GetPoint(x, y);
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddLast(p);
+            }
+        }
+        return new Ligne([.. line], point.Joueur);
+    }
+    public Ligne GetLigneOrizontal(Point point)
+    {
+        LinkedList<Point> line = [];
+        int y = point.Y;
+        line.AddFirst(point);
+
+        for (int x = point.X - 1; x >= 0; x--)
+        {
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            Point? p = Grille.GetPoint(x, y);
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddFirst(p);
+            }
+        }
+
+        for (int x = point.X + 1; x < Grille.Taille; x++)
+        {
+            //si il n y a pas de point ou le point n a partient pas au meme joueur => s arrete
+            Point? p = Grille.GetPoint(x, y);
+            Console.WriteLine("point : " + p);
+            if (p == null || p?.Joueur != point.Joueur)
+            {
+                break;
+            }
+            else
+            {
+                line.AddLast(p);
+            }
+        }
+        return new Ligne([.. line], point.Joueur);
+    }
+    public void PlacerPoint(Point point)
+    {
+        //verififer si le point existe deja dans la grille
+        Point? pointSurPosition = Grille.PointSurPossition(point);
+        bool positionLibre = pointSurPosition == null;
+
+        if (positionLibre)
+        {
+            Grille.PlacerPoint(point);
+        }
+        else
+        {
+            throw new PositionOcupeExeption(point, pointSurPosition!);
+        }
+    }
+}
