@@ -12,6 +12,18 @@ namespace Model
             Points = points;
         }
 
+        public bool OccupePosition(Point position)
+        {
+            foreach (Point p in Points)
+            {
+                if(p.MemePosition(position))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public override string ToString()
         {
             string val = "";

@@ -15,6 +15,39 @@ class GrilleService
         Grille = grille;
     }
 
+    public void SuprimerPoint(Point position,Joueur actionneur)
+    {
+        if(PossitionLibre(position))
+        {
+            throw new PositionVideExeption(position,Grille);
+        }
+
+        Ligne[] lignes = LignePosition(position);
+        bool positionLigne = lignes.Length != 0;
+        if(positionLigne)
+        {
+            throw new PositionLigneExeption(position,lignes);
+        }
+    }
+
+    private Ligne[] LignePosition(Point position)
+    {
+        List<Ligne> lignes = [];
+        foreach (Ligne l  in Grille.Lignes)
+        {
+            if(l.OccupePosition(position))
+            {
+                lignes.Add(l);
+            }
+        }
+        return [.. lignes];
+    }
+
+    private bool PossitionLibre(Point position)
+    {
+        return this.Grille.GetPoint(position.X,position.Y) == null;
+    }
+
      public int PlacerPoint(Point point)
     {
         Console.Write("Placement du point " + point);
@@ -70,7 +103,7 @@ class GrilleService
         return [.. ligneFiltrer];
     }
 
-    public Ligne[] GetLignesPoint(Point point)
+    private Ligne[] GetLignesPoint(Point point)
     {
         List<Ligne> lignes = [];
 
