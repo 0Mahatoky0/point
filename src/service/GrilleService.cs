@@ -1,7 +1,5 @@
 using Model;
 using Exeption;
-using System.Globalization;
-using System.Diagnostics;
 
 namespace Service;
 
@@ -15,27 +13,39 @@ class GrilleService
         Grille = grille;
     }
 
-    public void SuprimerPoint(Point position,Joueur actionneur)
+    public void SuprimerPoint(Point position, Joueur actionneur)
     {
-        if(PossitionLibre(position))
+        if (PossitionLibre(position))
         {
-            throw new PositionVideExeption(position,Grille);
+            throw new PositionVideExeption(position, Grille);
         }
 
         Ligne[] lignes = LignePosition(position);
         bool positionLigne = lignes.Length != 0;
-        if(positionLigne)
+        if (positionLigne)
         {
-            throw new PositionLigneExeption(position,lignes);
+            throw new PositionLigneExeption(position, lignes);
         }
+
+        if(PointJoueurSur(position,actionneur))
+        {
+            throw new AutoMutilationPointExeption(position,actionneur);
+        }
+    }
+
+    public bool PointJoueurSur(Point position, Joueur joueur)
+    {
+        Point? p = Grille.GetPoint(position.X, position.Y);
+        if (p != null && p.Joueur == joueur) return true;
+        return false;
     }
 
     private Ligne[] LignePosition(Point position)
     {
         List<Ligne> lignes = [];
-        foreach (Ligne l  in Grille.Lignes)
+        foreach (Ligne l in Grille.Lignes)
         {
-            if(l.OccupePosition(position))
+            if (l.OccupePosition(position))
             {
                 lignes.Add(l);
             }
@@ -45,10 +55,10 @@ class GrilleService
 
     private bool PossitionLibre(Point position)
     {
-        return this.Grille.GetPoint(position.X,position.Y) == null;
+        return this.Grille.GetPoint(position.X, position.Y) == null;
     }
 
-     public int PlacerPoint(Point point)
+    public int PlacerPoint(Point point)
     {
         Console.Write("Placement du point " + point);
         //verififer si le point existe deja dans la grille
@@ -59,7 +69,7 @@ class GrilleService
         {
             Grille.PlacerPoint(point);
             Console.WriteLine(" ok .");
-            return  TracerLignePoint(point);
+            return TracerLignePoint(point);
         }
         else
         {
@@ -71,11 +81,11 @@ class GrilleService
     {
         Ligne[] lignes = GetLignesPoint(point);
         lignes = FiltreIntersection(lignes);
-           
-        foreach(Ligne l in lignes)
+
+        foreach (Ligne l in lignes)
         {
             Grille.Lignes.Add(l);
-            Console.WriteLine("Ligne cree : " + l + " du joueur : "  + l.Joueur.Name);
+            Console.WriteLine("Ligne cree : " + l + " du joueur : " + l.Joueur.Name);
         }
         return lignes.Length;
     }
@@ -84,17 +94,17 @@ class GrilleService
     private Ligne[] FiltreIntersection(Ligne[] lignes)
     {
         //si il n y a pas de ligne , aucunne filtrage n est requise
-        if(Grille.Lignes.Count == 0)
+        if (Grille.Lignes.Count == 0)
         {
             return lignes;
         }
 
         List<Ligne> ligneFiltrer = [.. lignes];
-        foreach(Ligne l in lignes)
+        foreach (Ligne l in lignes)
         {
-            foreach(Ligne grilleLigne in Grille.Lignes)
+            foreach (Ligne grilleLigne in Grille.Lignes)
             {
-                if(l.Joueur != grilleLigne.Joueur && l.Intersect(grilleLigne))
+                if (l.Joueur != grilleLigne.Joueur && l.Intersect(grilleLigne))
                 {
                     ligneFiltrer.Remove(l);
                 }
@@ -269,5 +279,5 @@ class GrilleService
         }
         return new Ligne([.. line], point.Joueur);
     }
-   
+
 }

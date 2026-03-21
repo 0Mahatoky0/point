@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("point")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38f4af79a5d755fe6b88332336310d79459d4488")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfd27e4f2add959962af30251823fe5644bdb692")]
 [assembly: System.Reflection.AssemblyProductAttribute("point")]
 [assembly: System.Reflection.AssemblyTitleAttribute("point")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

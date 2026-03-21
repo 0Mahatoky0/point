@@ -30,14 +30,14 @@ class MainApp
         grilleService.PlacerPoint(pointA);
         grilleService.PlacerPoint(pointB);
         grilleService.PlacerPoint(pointC);
-        // grilleService.PlacerPoint(pointD);
+        grilleService.PlacerPoint(pointD);
         // grilleService.PlacerPoint(pointE);
         // grilleService.PlacerPoint(pointF);
         // grilleService.PlacerPoint(pointG);
         // grilleService.PlacerPoint(pointH);
         // grilleService.PlacerPoint(pointI);
-         Console.WriteLine(grilleService.PlacerPoint(pointJ));
-        grilleService.SuprimerPoint(new Point(3,2),jt1);
+        Console.WriteLine(grilleService.PlacerPoint(pointJ));
+        grilleService.SuprimerPoint(new Point(1,2),jt2);
 
         //Console.WriteLine(grilleService.GetLignesPoint(pointJ)[0]);
         
