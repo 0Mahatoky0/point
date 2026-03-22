@@ -14,6 +14,9 @@ class MainApp
         Cannon cannon = new (jt1,new Point(0,0),grille);
         CannonService cannonService = new ([cannon],grilleService);
 
+        //Systeme de joueur
+        JoueurService joueurService = new ([jt1,jt2]);
+
         Point pointA = new(2,4,jt1);
         Point pointB = new(3,3,jt1);
         Point pointC = new(4,2,jt1);
@@ -42,12 +45,19 @@ class MainApp
         // grilleService.PlacerPoint(pointH);
          grilleService.PlacerPoint(pointI);
         Console.WriteLine(grilleService.PlacerPoint(pointJ));
-        grilleService.SuprimerPoint(new Point(1,2),jt1);
+        //grilleService.SuprimerPoint(new Point(1,2),jt1);
         Console.WriteLine(grille.GetPoint(1,2));
 
-        Console.WriteLine(cannonService.LancerBalle(1,jt1));
+        cannonService.CannonCourante.Bas();
+        cannonService.CannonCourante.Bas();
+        //Console.WriteLine(cannonService.LancerBalle(1,jt1));
+
 
         Console.WriteLine(grille.GetPoint(0,0));
+        joueurService.JourSuivant();
+        joueurService.JourSuivant();
+        joueurService.JourSuivant();
+        Console.WriteLine(joueurService.JoueurCourant + " tour n : " + joueurService.NumeroTour);
 
         //Console.WriteLine(grilleService.GetLignesPoint(pointJ)[0]);
         

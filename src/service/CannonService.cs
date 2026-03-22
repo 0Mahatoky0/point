@@ -6,7 +6,7 @@ using Model;
 namespace Service;
 class CannonService
 {
-    public Cannon CannonCourante{get;}
+    public Cannon CannonCourante{get;set;}
     private readonly GrilleService _grilleSerivce;
     public Cannon[] ListCannon {get;}
     public CannonService(Cannon[] listCannon,GrilleService grilleService)
@@ -14,6 +14,24 @@ class CannonService
         ListCannon = listCannon;
         CannonCourante = ListCannon[0];
         _grilleSerivce = grilleService;
+    }
+
+    public void ChangerCannon(Joueur joueur)
+    {
+        Cannon cannonJoueur = CannonJoueur(joueur);
+        CannonCourante = cannonJoueur;
+    }
+
+    public Cannon CannonJoueur(Joueur joueur)
+    {
+        foreach(Cannon cannon in ListCannon)
+        {
+            if(cannon.Joueur == joueur)
+            {
+                return cannon;
+            }
+        }
+        throw new CannonJoueurIntrovableExeption(joueur,this);
     }
 
     public Balle LancerBalle(int puissance,Joueur lanceur)

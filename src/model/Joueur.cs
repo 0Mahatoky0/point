@@ -10,5 +10,10 @@ namespace Model
             Name = name;
             Score = 0;
         }
+
+        public override string ToString()
+        {
+            return this.Name;
+        }
     }
 }
