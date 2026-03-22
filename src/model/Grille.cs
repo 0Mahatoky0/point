@@ -5,7 +5,7 @@ namespace Model
     class Grille
     {
         public int Taille {get;}
-        private Point[][] Points{get;}
+        private Point?[][] Points{get;}
         public List<Ligne> Lignes{get;}
         public int NbPointLigne {get;}
 
@@ -46,6 +46,12 @@ namespace Model
             return Points[x][y];
         }
 
+        public void SuprimerPoint(Point position)
+        {
+            VerfiferPointHorsGrille(position);
+            Point? p = GetPoint(position.X, position.Y) ?? throw new PositionVideExeption(position, this);
+            Points[position.X][position.Y] = null;
+        }
 
         public void PlacerPoint(Point point)
         {

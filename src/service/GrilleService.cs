@@ -15,6 +15,7 @@ class GrilleService
 
     public void SuprimerPoint(Point position, Joueur actionneur)
     {
+        Console.Write("Supresion sur la possition : " + position + " par : " + actionneur.Name + " : ");
         if (PossitionLibre(position))
         {
             throw new PositionVideExeption(position, Grille);
@@ -31,6 +32,9 @@ class GrilleService
         {
             throw new AutoMutilationPointExeption(position,actionneur);
         }
+
+        Grille.SuprimerPoint(position);
+        Console.WriteLine("OK");
     }
 
     public bool PointJoueurSur(Point position, Joueur joueur)
