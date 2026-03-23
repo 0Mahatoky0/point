@@ -37,7 +37,7 @@ class GrilleService
         Console.WriteLine("OK");
     }
 
-    public bool PointJoueurSur(Point position, Joueur joueur)
+    private bool PointJoueurSur(Point position, Joueur joueur)
     {
         Point? p = Grille.GetPoint(position.X, position.Y);
         if (p != null && p.Joueur == joueur) return true;

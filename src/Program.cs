@@ -4,24 +4,20 @@ class MainApp
 {
     public static void Main(String[] args)
     {
+        int tailleGrille = 20;
+        int nbPointLigne = 3;
+
         Joueur jt1 = new ("J1");
         Joueur jt2 = new ("J2");
-        Grille grille = new(20,3);
+        
+        AppService appService = new (tailleGrille,nbPointLigne,[jt1,jt2]);
 
-        GrilleService grilleService = new(grille);
-
-        //system de cannon
-        Cannon cannon = new (jt1,new Point(0,0),grille);
-        CannonService cannonService = new ([cannon],grilleService);
-
-        //Systeme de joueur
-        JoueurService joueurService = new ([jt1,jt2]);
 
         Point pointA = new(2,4,jt1);
         Point pointB = new(3,3,jt1);
         Point pointC = new(4,2,jt1);
 
-        Point pointD = new(1,2,jt2);
+        Point pointD = new(0,0,jt2);
         Point pointE = new(2,3,jt2);
         Point pointF = new(3,4,jt2);
         Point pointG = new(2,2,jt2);
@@ -34,30 +30,29 @@ class MainApp
         // Ligne ligneB = new([pointE,pointD],jt2);
         // Ligne ligneC = new([pointH,pointI],jt2);
 
-        grilleService.PlacerPoint(pointA);
-        grilleService.PlacerPoint(pointB);
-        grilleService.PlacerPoint(pointC);
-        grilleService.PlacerPoint(pointD);
+         appService.PlacerPoint(pointA);
+         appService.PlacerPoint(pointB);
+         appService.PlacerPoint(pointC);
+         appService.PlacerPoint(pointD);
+         appService.LancerBalle(1);
+
+         Console.WriteLine(appService.GrilleService.Grille.GetPoint(0,0).Joueur.Name);
 
         // grilleService.PlacerPoint(pointE);
         // grilleService.PlacerPoint(pointF);
         // grilleService.PlacerPoint(pointG);
         // grilleService.PlacerPoint(pointH);
-         grilleService.PlacerPoint(pointI);
-        Console.WriteLine(grilleService.PlacerPoint(pointJ));
+        //  grilleService.PlacerPoint(pointI);
+        // Console.WriteLine(grilleService.PlacerPoint(pointJ));
         //grilleService.SuprimerPoint(new Point(1,2),jt1);
-        Console.WriteLine(grille.GetPoint(1,2));
 
-        cannonService.CannonCourante.Bas();
-        cannonService.CannonCourante.Bas();
-        //Console.WriteLine(cannonService.LancerBalle(1,jt1));
-
-
-        Console.WriteLine(grille.GetPoint(0,0));
-        joueurService.JourSuivant();
-        joueurService.JourSuivant();
-        joueurService.JourSuivant();
-        Console.WriteLine(joueurService.JoueurCourant + " tour n : " + joueurService.NumeroTour);
+        //cannonService.CannonCourante.Bas();
+        //cannonService.CannonCourante.Bas();
+        // Console.WriteLine(cannonService.LancerBalle(3,jt1));
+        // joueurService.JourSuivant();
+        // joueurService.JourSuivant();
+        // joueurService.JourSuivant();
+        // Console.WriteLine(joueurService.JoueurCourant + " tour n : " + joueurService.NumeroTour);
 
         //Console.WriteLine(grilleService.GetLignesPoint(pointJ)[0]);
         

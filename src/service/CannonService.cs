@@ -1,5 +1,3 @@
-using System.Diagnostics.Tracing;
-using System.Dynamic;
 using Exeption;
 using Model;
 
@@ -22,7 +20,7 @@ class CannonService
         CannonCourante = cannonJoueur;
     }
 
-    public Cannon CannonJoueur(Joueur joueur)
+    private Cannon CannonJoueur(Joueur joueur)
     {
         foreach(Cannon cannon in ListCannon)
         {
